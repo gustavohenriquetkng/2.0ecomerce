@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./fav.ico/image copy.png">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="login-modal" style="display: flex;">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 class="modal-title" style="text-align: center; margin-bottom: 30px;">Login Administrativo</h2>
+            <form onsubmit="fazerLogin(event)">
+                <div class="form-group">
+                    <label>Usuário:</label>
+                    <input type="text" id="login-user" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha:</label>
+                    <input type="password" id="login-pass" required>
+                </div>
+                <button type="submit" class="btn-submit" style="width: 100%;">Entrar</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px; font-size: 14px; color: #666;">
+                Usuário: <strong>admin</strong> | Senha: <strong>1234</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+    <div class="admin-container" id="admin-panel" style="display: none;">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <h3>Painel Admin</h3>
+            <ul class="admin-menu">
+                <li><a href="#" onclick="mostrarSecao('produtos')" class="active">Gerenciar EPIs</a></li>
+                <li><a href="#" onclick="mostrarSecao('categorias')">Categorias</a></li>
+                <li><a href="#" onclick="mostrarSecao('normas')">Normas</a></li>
+                <li><a href="#" onclick="mostrarSecao('relatorios')">Relatórios</a></li>
+                <li><a href="#" onclick="fazerLogout()" style="color: #e74c3c; font-weight: bold;">Sair</a></li>
+            </ul>
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <div class="admin-content">
+
+            <!-- GERENCIAR EPIs -->
+            <div class="admin-section active" id="produtos">
+                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar EPIs</h2>
+
+                <button class="btn-submit" onclick="abrirFormularioEpi()" style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-plus"></i> Adicionar Novo EPI
+                </button>
+
+                <div id="form-epi" class="admin-form" style="display: none; margin-bottom: 30px;">
+                    <h3 id="form-title" style="color: #0A7C2F; margin-bottom: 20px;">Formulário de EPI</h3>
+                    <form id="form-epi-content" onsubmit="salvarEpi(event)">
+                        <input type="hidden" id="epi-id-hidden">
+                        <div class="form-group">
+                            <label>Nome do EPI:</label>
+                            <input type="text" id="epi-nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição:</label>
+                            <textarea id="epi-descricao" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria:</label>
+                            <select id="epi-categoria" required>
+                                <!-- Preenchido via JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Risco:</label>
+                            <input type="text" id="epi-risco" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Norma Regulamentadora:</label>
+                            <select id="epi-norma" required>
+                                <!-- Preenchido via JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preço (R$):</label>
+                            <input type="number" step="0.01" id="epi-preco" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estoque:</label>
+                            <input type="number" id="epi-estoque" required>
+                        </div>
+                        <div class="form-group">
+                            <label>URL da Imagem:</label>
+                            <input type="url" id="epi-imagem" required>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn-submit">Salvar EPI</button>
+                            <button type="button" class="btn-submit" style="background-color: #999;" onclick="fecharFormularioEpi()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Risco</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="epis-table-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CATEGORIAS -->
+            <div class="admin-section" id="categorias">
+                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar Categorias</h2>
+
+                <div class="admin-form" style="margin-bottom: 30px;">
+                    <h3 style="color: #0A7C2F; margin-bottom: 20px;">Adicionar Categoria</h3>
+                    <form onsubmit="adicionarCategoria(event)">
+                        <div class="form-group">
+                            <label>Nome da Categoria:</label>
+                            <input type="text" id="categoria-nome" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Adicionar</button>
+                    </form>
+                </div>
+
+                <h3 style="color: #0A7C2F; margin-bottom: 15px;">Categorias Existentes:</h3>
+                <div id="categorias-list" style="display: grid; gap: 10px;">
+                </div>
+            </div>
+
+            <!-- NORMAS -->
+            <div class="admin-section" id="normas">
+                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar Normas Regulamentadoras</h2>
+
+                <button class="btn-submit" onclick="abrirFormularioNorma()" style="margin-bottom: 20px;">
+                    <i class="fa-solid fa-plus"></i> Adicionar Nova Norma
+                </button>
+
+                <div id="form-norma" class="admin-form" style="display: none; margin-bottom: 30px;">
+                    <h3 id="form-norma-title" style="color: #0A7C2F; margin-bottom: 20px;">Formulário de Norma</h3>
+                    <form id="form-norma-content" onsubmit="salvarNorma(event)">
+                        <input type="hidden" id="norma-id-hidden">
+                        <div class="form-group">
+                            <label>Código (ex: NR6):</label>
+                            <input type="text" id="norma-codigo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Título:</label>
+                            <input type="text" id="norma-titulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Conceito:</label>
+                            <textarea id="norma-conceito" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Aplicação:</label>
+                            <textarea id="norma-aplicacao"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Relação com EPIs:</label>
+                            <textarea id="norma-relacao"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn-submit">Salvar Norma</button>
+                            <button type="button" class="btn-submit" style="background-color: #999;" onclick="fecharFormularioNorma()">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h3 style="color: #0A7C2F; margin-bottom: 15px;">Normas Existentes:</h3>
+                <div id="normas-list" style="display: grid; gap: 15px;">
+                </div>
+            </div>
+
+            <!-- RELATÓRIOS -->
+            <div class="admin-section" id="relatorios">
+                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Relatórios</h2>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3 style="color: #0A7C2F; margin-bottom: 15px;">Relatório de Estoque</h3>
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>EPI</th>
+                                <th>Categoria</th>
+                                <th>Estoque</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="relatorio-estoque">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #0A7C2F; margin-bottom: 15px;">Resumo por Categoria</h3>
+                    <div id="relatorio-categorias"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Gustavo Henrique — Todos os direitos reservados.
+    </div>
+
+    <!-- Importa o script principal para ter acesso aos dados -->
+    <script src="../scripts.js"></script>
+    
+    <script>
+        // SISTEMA DE LOGIN
+        function fazerLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById("login-user").value;
+            const pass = document.getElementById("login-pass").value;
+
+            if (user === "admin" && pass === "1234") {
+                localStorage.setItem("admin-login", "true");
+                document.getElementById("login-modal").style.display = "none";
+                document.getElementById("admin-panel").style.display = "grid";
+                carregarTudo();
+            } else {
+                exibirAlert("Usuário ou senha incorretos!", "error");
+            }
+        }
+
+        function fazerLogout() {
+            if (confirm("Deseja sair do painel administrativo?")) {
+                localStorage.removeItem("admin-login");
+                window.location.href = "../index.html";
+            }
+        }
+
+        function carregarTudo() {
+            // Não carregar do localStorage aqui - usar o que está na memória do JavaScript
+            // Se os dados foram salvos, eles já estão sincronizados pelo evento 'epis-alterado'
+            carregarEpis();
+            carregarCategorias();
+            carregarNormas();
+            carregarRelatorios();
+            atualizarSelects();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const logado = localStorage.getItem("admin-login");
+            if (logado === "true") {
+                document.getElementById("login-modal").style.display = "none";
+                document.getElementById("admin-panel").style.display = "grid";
+                
+                // Sincronizar dados do localStorage uma única vez na inicialização
+                carregarDoNoBanco();
+                carregarCategoriasDoNoBanco();
+                carregarNormasDoNoBanco();
+                
+                carregarTudo();
+            }
+        });
+
+        function mostrarSecao(secao) {
+            document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
+            document.getElementById(secao).classList.add("active");
+            document.querySelectorAll(".admin-menu a").forEach(a => a.classList.remove("active"));
+            if (event && event.target) event.target.classList.add("active");
+        }
+
+        function atualizarSelects() {
+            const catSelect = document.getElementById("epi-categoria");
+            const normaSelect = document.getElementById("epi-norma");
+            
+            if(catSelect) {
+                catSelect.innerHTML = categorias.map(c => `<option value="${c}">${c}</option>`).join("");
+            }
+            if(normaSelect) {
+                normaSelect.innerHTML = normas.map(n => `<option value="${n.codigo}">${n.codigo}</option>`).join("");
+            }
+        }
+
+        function exibirAlert(mensagem, tipo = "success") {
+            const alertDiv = document.createElement("div");
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                background-color: ${tipo === "error" ? "#e74c3c" : tipo === "warning" ? "#f39c12" : "#27ae60"};
+                animation: slideIn 0.3s ease;
+            `;
+            alertDiv.textContent = mensagem;
+            document.body.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.style.animation = "slideOut 0.3s ease";
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 3000);
+        }
+
+        function abrirFormularioEpi() {
+            document.getElementById("form-epi-content").reset();
+            document.getElementById("epi-id-hidden").value = "";
+            document.getElementById("form-title").textContent = "Adicionar Novo EPI";
+            document.getElementById("form-epi").style.display = "block";
+            atualizarSelects();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fecharFormularioEpi() {
+            document.getElementById("form-epi").style.display = "none";
+        }
+
+        function salvarEpi(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById("epi-nome").value.trim();
+            const descricao = document.getElementById("epi-descricao").value.trim();
+            const preco = parseFloat(document.getElementById("epi-preco").value);
+            const estoque = parseInt(document.getElementById("epi-estoque").value);
+            
+            if (!nome || !descricao) {
+                exibirAlert("Preencha todos os campos obrigatórios!", "error");
+                return;
+            }
+            
+            if (preco <= 0 || estoque < 0) {
+                exibirAlert("Preço e estoque devem ser valores positivos!", "error");
+                return;
+            }
+
+            const idEdicao = document.getElementById("epi-id-hidden").value;
+            
+            const dadosEpi = {
+                nome: nome,
+                descricao: descricao,
+                categoria: document.getElementById("epi-categoria").value,
+                risco: document.getElementById("epi-risco").value.trim(),
+                norma: document.getElementById("epi-norma").value,
+                preco: preco,
+                imagem: document.getElementById("epi-imagem").value.trim(),
+                estoque: estoque,
+                detalhes: "Detalhes técnicos padrão",
+                uso: "Instruções de uso padrão"
+            };
+
+            try {
+                if (idEdicao) {
+                    const sucesso = atualizarEpi(parseInt(idEdicao), dadosEpi);
+                    if (sucesso) {
+                        exibirAlert("EPI atualizado com sucesso!");
+                        console.log("✅ EPI atualizado:", parseInt(idEdicao));
+                    } else {
+                        exibirAlert("Erro ao atualizar EPI - não encontrado!", "error");
+                        return;
+                    }
+                } else {
+                    const novoEpi = criarEpi(dadosEpi);
+                    exibirAlert("EPI adicionado com sucesso!");
+                    console.log("✅ Novo EPI criado:", novoEpi);
+                }
+
+                fecharFormularioEpi();
+                
+                // Aguardar um pouco para garantir que localStorage foi atualizado
+                setTimeout(() => {
+                    carregarTudo();
+                }, 100);
+            } catch (erro) {
+                console.error("❌ Erro ao salvar EPI:", erro);
+                exibirAlert("Erro ao salvar EPI: " + erro.message, "error");
+            }
+        }
+
+        function carregarEpis() {
+            const tbody = document.getElementById("epis-table-body");
+            if (!tbody) return;
+            tbody.innerHTML = epis.map(epi => `
+                <tr>
+                    <td>${epi.id}</td>
+                    <td>${epi.nome}</td>
+                    <td>${epi.categoria}</td>
+                    <td>${epi.risco}</td>
+                    <td>${epi.estoque}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editarEpi(${epi.id})">Editar</button>
+                        <button class="btn-delete" onclick="confirmarDelecaoEpi(${epi.id})">Deletar</button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function editarEpi(id) {
+            const epi = epis.find(e => e.id === id);
+            if (epi) {
+                document.getElementById("epi-id-hidden").value = epi.id;
+                document.getElementById("epi-nome").value = epi.nome;
+                document.getElementById("epi-descricao").value = epi.descricao;
+                document.getElementById("epi-categoria").value = epi.categoria;
+                document.getElementById("epi-risco").value = epi.risco;
+                document.getElementById("epi-norma").value = epi.norma;
+                document.getElementById("epi-preco").value = epi.preco;
+                document.getElementById("epi-imagem").value = epi.imagem;
+                document.getElementById("epi-estoque").value = epi.estoque;
+
+                document.getElementById("form-title").textContent = "Editar EPI #" + epi.id;
+                document.getElementById("form-epi").style.display = "block";
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function confirmarDelecaoEpi(id) {
+            if (confirm("Tem certeza que deseja deletar este EPI? Esta ação não pode ser desfeita.")) {
+                deletarEpi(id);
+                exibirAlert("EPI deletado com sucesso!");
+                carregarTudo();
+            }
+        }
+
+        function carregarCategorias() {
+            const list = document.getElementById("categorias-list");
+            if (!list) return;
+            list.innerHTML = categorias.map((cat, index) => {
+                const totalEpis = epis.filter(e => e.categoria === cat).length;
+                return `
+                <div style="background: white; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #eee;">
+                    <div>
+                        <strong>${cat}</strong>
+                        <span style="color: #999; font-size: 12px; margin-left: 10px;">(${totalEpis} EPI${totalEpis !== 1 ? 's' : ''})</span>
+                    </div>
+                    <button class="btn-delete" onclick="deletarCategoria(${index})">Deletar</button>
+                </div>
+            `;
+            }).join("");
+        }
+
+        function adicionarCategoria(event) {
+            event.preventDefault();
+            const nome = document.getElementById("categoria-nome").value.trim();
+            if (!nome) {
+                exibirAlert("Digite o nome da categoria!", "error");
+                return;
+            }
+            if (categorias.includes(nome)) {
+                exibirAlert("Esta categoria já existe!", "warning");
+                return;
+            }
+            categorias.push(nome);
+            salvarCategoriasNoBanco();
+            document.getElementById("categoria-nome").value = "";
+            exibirAlert("Categoria adicionada com sucesso!");
+            carregarTudo();
+        }
+
+        function deletarCategoria(index) {
+            const categoria = categorias[index];
+            const podeDeleter = !epis.some(e => e.categoria === categoria);
+            
+            if (!podeDeleter) {
+                exibirAlert("Não é possível deletar categorias que contêm EPIs!", "error");
+                return;
+            }
+
+            if (confirm("Tem certeza que deseja deletar esta categoria?")) {
+                categorias.splice(index, 1);
+                salvarCategoriasNoBanco();
+                exibirAlert("Categoria deletada com sucesso!");
+                carregarTudo();
+            }
+        }
+
+        function carregarNormas() {
+            const list = document.getElementById("normas-list");
+            if (!list) return;
+            list.innerHTML = normas.map((norma, index) => `
+                <div style="background: white; padding: 15px; border-radius: 5px; border-left: 5px solid #0A7C2F; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                    <div style="flex: 1;">
+                        <h4 style="color: #0A7C2F; margin-bottom: 8px; margin-top: 0;">${norma.codigo} - ${norma.titulo}</h4>
+                        <p style="font-size: 14px; color: #666; margin: 5px 0;">${norma.conceito}</p>
+                        ${norma.aplicacao ? `<p style="font-size: 13px; color: #888; margin: 5px 0;"><strong>Aplicação:</strong> ${norma.aplicacao}</p>` : ''}
+                        ${norma.relacao ? `<p style="font-size: 13px; color: #888; margin: 5px 0;"><strong>Relação:</strong> ${norma.relacao}</p>` : ''}
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-shrink: 0;">
+                        <button class="btn-edit" onclick="editarNorma(${index})" style="padding: 8px 12px; font-size: 12px;">Editar</button>
+                        <button class="btn-delete" onclick="deletarNorma(${index})" style="padding: 8px 12px; font-size: 12px;">Deletar</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function abrirFormularioNorma() {
+            document.getElementById("form-norma-content").reset();
+            document.getElementById("norma-id-hidden").value = "";
+            document.getElementById("form-norma-title").textContent = "Adicionar Nova Norma";
+            document.getElementById("form-norma").style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fecharFormularioNorma() {
+            document.getElementById("form-norma").style.display = "none";
+        }
+
+        function salvarNorma(event) {
+            event.preventDefault();
+            
+            const codigo = document.getElementById("norma-codigo").value.trim();
+            const titulo = document.getElementById("norma-titulo").value.trim();
+            const conceito = document.getElementById("norma-conceito").value.trim();
+            
+            if (!codigo || !titulo || !conceito) {
+                exibirAlert("Preencha os campos obrigatórios!", "error");
+                return;
+            }
+
+            const idEdicao = document.getElementById("norma-id-hidden").value;
+            
+            const dadosNorma = {
+                codigo: codigo,
+                titulo: titulo,
+                conceito: conceito,
+                aplicacao: document.getElementById("norma-aplicacao").value.trim(),
+                relacao: document.getElementById("norma-relacao").value.trim()
+            };
+
+            if (idEdicao) {
+                normas[idEdicao] = { ...normas[idEdicao], ...dadosNorma };
+                exibirAlert("Norma atualizada com sucesso!");
+            } else {
+                normas.push(dadosNorma);
+                exibirAlert("Norma adicionada com sucesso!");
+            }
+
+            salvarNormasNoBanco();
+            fecharFormularioNorma();
+            carregarTudo();
+        }
+
+        function editarNorma(index) {
+            const norma = normas[index];
+            if (norma) {
+                document.getElementById("norma-id-hidden").value = index;
+                document.getElementById("norma-codigo").value = norma.codigo;
+                document.getElementById("norma-titulo").value = norma.titulo;
+                document.getElementById("norma-conceito").value = norma.conceito;
+                document.getElementById("norma-aplicacao").value = norma.aplicacao || "";
+                document.getElementById("norma-relacao").value = norma.relacao || "";
+
+                document.getElementById("form-norma-title").textContent = "Editar Norma " + norma.codigo;
+                document.getElementById("form-norma").style.display = "block";
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function deletarNorma(index) {
+            if (confirm("Tem certeza que deseja deletar esta norma? Esta ação não pode ser desfeita.")) {
+                normas.splice(index, 1);
+                salvarNormasNoBanco();
+                exibirAlert("Norma deletada com sucesso!");
+                carregarTudo();
+            }
+        }
+
+        function carregarRelatorios() {
+            const tbody = document.getElementById("relatorio-estoque");
+            if (tbody) {
+                tbody.innerHTML = epis.map(epi => {
+                    const status = epi.estoque > 20 ? "✅ Adequado" : epi.estoque > 5 ? "⚠️ Baixo" : "❌ Crítico";
+                    return `<tr><td>${epi.nome}</td><td>${epi.categoria}</td><td>${epi.estoque}</td><td>${status}</td></tr>`;
+                }).join("");
+            }
+
+            const resumo = document.getElementById("relatorio-categorias");
+            if (resumo) {
+                resumo.innerHTML = categorias.map(cat => {
+                    const total = epis.filter(e => e.categoria === cat).length;
+                    const estoque = epis.filter(e => e.categoria === cat).reduce((sum, e) => sum + e.estoque, 0);
+                    return `<div style="background: #F5F5F5; padding: 15px; border-radius: 5px; margin-bottom: 10px;"><strong>${cat}</strong><br>EPIs: ${total} | Estoque Total: ${estoque}</div>`;
+                }).join("");
+            }
+        }
+
+        // =======================================
+        // FUNÇÕES DE TESTE E DEBUG
+        // =======================================
+        window.testarCriacao = function() {
+            console.log("🧪 TESTE DE CRIAÇÃO DE EPI");
+            console.log("EPIs antes:", epis.length);
+            
+            const testEpi = {
+                nome: "Teste EPI",
+                descricao: "EPI de teste criado automaticamente",
+                categoria: categorias[0] || "Proteção da Cabeça",
+                risco: "Teste",
+                norma: "NR6",
+                preco: 99.99,
+                imagem: "https://via.placeholder.com/500",
+                estoque: 10
+            };
+            
+            const novoEpi = criarEpi(testEpi);
+            console.log("✅ EPI criado:", novoEpi);
+            console.log("EPIs agora:", epis.length);
+            console.log("localStorage:", localStorage.getItem("epis"));
+        };
+
+        window.verificarSincronizacao = function() {
+            console.log("🔍 VERIFICAÇÃO DE SINCRONIZAÇÃO");
+            console.log("EPIs em memória:", epis.length);
+            console.log("EPIs no localStorage:", JSON.parse(localStorage.getItem("epis") || "[]").length);
+            console.log("Estão sincronizados:", epis.length === JSON.parse(localStorage.getItem("epis") || "[]").length);
+        };
+    </script>
+
+    <script>
+        // =======================================
+        // SINCRONIZAÇÃO DE DADOS EM TEMPO REAL
+        // =======================================
+        
+        // Sincronizar mudanças de EPIs via evento customizado
+        window.addEventListener("epis-alterado", () => {
+            console.log("📡 Evento 'epis-alterado' recebido - recarregando dados");
+            carregarTudo();
+        });
+
+        // Sincronizar mudanças via localStorage (para outras abas)
+        window.addEventListener("storage", (e) => {
+            if (e.key === "epis" || e.key === "categorias" || e.key === "normas") {
+                console.log("📡 Storage alterado:", e.key, "- recarregando dados");
+                if (e.key === "epis") carregarDoNoBanco();
+                if (e.key === "categorias") carregarCategoriasDoNoBanco();
+                if (e.key === "normas") carregarNormasDoNoBanco();
+                carregarTudo();
+            }
+        });
+
+        // Sincronizar quando a página volta para foco
+        window.addEventListener("focus", () => {
+            console.log("👁️ Admin ganhou foco - sincronizando dados");
+            carregarTudo();
+        });
+
+        // Sincronizar quando a página fica visível novamente
+        window.addEventListener("pageshow", () => {
+            console.log("👁️ Admin ficou visível - sincronizando dados");
+            carregarTudo();
+        });
+
+        // BroadcastChannel para comunicação entre abas (se suportado)
+        try {
+            const bc = new BroadcastChannel("epi_changes");
+            bc.onmessage = (event) => {
+                console.log("📡 Mensagem do BroadcastChannel:", event.data);
+                if (event.data && event.data.tipo) {
+                    carregarTudo();
+                }
+            };
+            console.log("✅ BroadcastChannel ativo para sincronização");
+        } catch (e) {
+            console.log("⚠️ BroadcastChannel não suportado neste navegador");
+        }
+    </script>
+
+    
