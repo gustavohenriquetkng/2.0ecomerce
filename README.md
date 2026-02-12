@@ -5,7 +5,7 @@ Uma plataforma web interativa e educacional para ensinar sobre Equipamentos de P
 ## 📋 Características Principais
 
 ### 🎨 Identidade Visual Institucional
-- **Cores Principais**: Verde institucional (#0A7C2F), Verde secundário (#38B000), Verde claro (#D8F3DC)
+-- **Cores Principais**: Azul Royal (#4169E1), Azul Secundário (#3557d6), Dourado (#D4AF37)
 - **Design Responsivo**: Adaptado para desktop, tablet e mobile
 - **Interface Intuitiva**: Menu lateral animado e navegação clara
 

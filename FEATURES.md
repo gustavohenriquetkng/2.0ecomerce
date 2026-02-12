@@ -3,7 +3,7 @@
 ## ✅ Fase 1: Identidade Visual e Estrutura
 
 ### Cores Institucionais
-- Verde Principal: #0A7C2F
+- Azul Principal (Royal): #4169E1
 - Verde Secundário: #38B000
 - Verde Claro: #D8F3DC
 - Branco: #FFFFFF

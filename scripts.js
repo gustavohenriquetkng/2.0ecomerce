@@ -398,6 +398,82 @@ function salvarCategoriasNoBanco() {
     localStorage.setItem("categorias", JSON.stringify(categorias));
 }
 
+
+/* ===============================
+   CARROSSEL (mover do index.html)
+   Troca automática a cada 6s, controles prev/next, pause on hover e swipe
+================================= */
+document.addEventListener('DOMContentLoaded', function(){
+    const carrossel = document.querySelector('.carrossel');
+    if (!carrossel) return;
+
+    const slidesContainer = carrossel.querySelector('.slides');
+    const slides = Array.from(slidesContainer.children);
+    const prevBtn = carrossel.querySelector('.prev');
+    const nextBtn = carrossel.querySelector('.next');
+    let current = 0;
+    let interval = null;
+    const tempo = 6000; // 6 segundos
+
+    function update() {
+        slidesContainer.style.transform = `translateX(-${current * 100}%)`;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    }
+
+    function next() {
+        current = (current + 1) % slides.length;
+        update();
+    }
+
+    function prev() {
+        current = (current - 1 + slides.length) % slides.length;
+        update();
+    }
+
+    function startAuto() {
+        stopAuto();
+        interval = setInterval(next, tempo);
+    }
+
+    function stopAuto() {
+        if (interval) { clearInterval(interval); interval = null; }
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => { next(); startAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prev(); startAuto(); });
+
+    carrossel.addEventListener('mouseenter', stopAuto);
+    carrossel.addEventListener('mouseleave', startAuto);
+
+    // Toque simples: swipe left/right
+    let startX = 0;
+    carrossel.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stopAuto(); });
+    carrossel.addEventListener('touchend', (e) => {
+        const endX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : 0;
+        const diff = endX - startX;
+        if (Math.abs(diff) > 40) {
+            if (diff < 0) next(); else prev();
+        }
+        startAuto();
+    });
+
+    // Inicializa
+    update();
+    startAuto();
+});
+
+// Rolagem suave para botões do Hero que usam data-scroll
+document.addEventListener('click', function(e){
+    const btn = e.target.closest('[data-scroll]');
+    if (!btn) return;
+    const selector = btn.getAttribute('data-scroll');
+    if (!selector) return;
+    const target = document.querySelector(selector);
+    if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+});
+
 function carregarCategoriasDoNoBanco() {
     const dados = localStorage.getItem("categorias");
     if (dados) {
@@ -524,7 +600,7 @@ function mostrarNotificacao(mensagem) {
         position: fixed;
         top: 20px;
         right: 20px;
-        background-color: #0A7C2F;
+        background-color: var(--verde-principal);
         color: white;
         padding: 15px 20px;
         border-radius: 5px;

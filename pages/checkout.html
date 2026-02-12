@@ -33,53 +33,67 @@
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
+    <!-- BANNER PADRÃO (page-hero) -->
+    <section class="page-hero page-hero--small" style="--hero-logo: url('../imagensecm/logo-prevtech.png')">
+        <div class="page-hero-content container">
+            <h2 class="page-hero-title">Simulação de Entrega de EPIs</h2>
+            <p class="page-hero-sub">Registre a entrega de equipamentos ao trabalhador de forma segura e simples.</p>
+        </div>
+    </section>
+
     <section class="main" style="min-height: 70vh;">
         <div class="container">
-            <h2 class="section-title">Simulação de Entrega de EPIs ao Trabalhador</h2>
-
-            <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+            <div style="display: grid; grid-template-columns: 1fr 360px; gap: 30px;">
 
                 <!-- FORMULÁRIO -->
-                <div class="admin-form">
-                    <h3 style="color: #0A7C2F; margin-bottom: 20px;">Dados do Trabalhador</h3>
+                <div class="delivery-form admin-form">
+                    <h3>Dados do Trabalhador</h3>
 
                     <form onsubmit="finalizarEntrega(event)">
-                        <div class="form-group">
-                            <label>Nome do Trabalhador:</label>
-                            <input type="text" id="trabalhador-nome" required>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Nome do Trabalhador:</label>
+                                <input type="text" id="trabalhador-nome" required>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Função/Cargo:</label>
-                            <input type="text" id="trabalhador-funcao" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Função/Cargo:</label>
+                                <input type="text" id="trabalhador-funcao" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Setor/Departamento:</label>
+                                <input type="text" id="trabalhador-setor" required>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Setor/Departamento:</label>
-                            <input type="text" id="trabalhador-setor" required>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Data de Entrega:</label>
+                                <input type="date" id="entrega-data" required>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Data de Entrega:</label>
-                            <input type="date" id="entrega-data" required>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label>Observações:</label>
+                                <textarea id="entrega-obs" placeholder="Observações adicionais..."></textarea>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label>Observações:</label>
-                            <textarea id="entrega-obs" placeholder="Observações adicionais..."></textarea>
+                        <h3 class="accent-heading" style="margin: 28px 0 16px 0;">EPIs a Entregar</h3>
+
+                        <div id="epis-lista" style="background: var(--cinza-apoio); padding: 16px; border-radius: 8px; margin-bottom: 24px;">
                         </div>
 
-                        <h3 style="color: #0A7C2F; margin: 25px 0 15px 0;">EPIs a Entregar</h3>
-
-                        <div id="epis-lista" style="background: #F5F5F5; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
-                        </div>
-
-                        <div style="display: flex; gap: 10px;">
+                        <div style="display: flex; gap: 12px;">
                             <button type="submit" class="btn-submit" style="flex: 1;">
                                 Confirmar Entrega
                             </button>
-                            <button type="button" class="btn-submit" style="flex: 1; background-color: #25D366;" onclick="enviarViaWhatsApp()">
-                                <i class="fa-brands fa-whatsapp"></i> Enviar via WhatsApp
+                            <button type="button" class="btn-submit" style="flex: 1; background: linear-gradient(135deg, #25D366 0%, #1ba750 100%);" onclick="enviarViaWhatsApp()">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
                             </button>
                         </div>
                     </form>
@@ -87,25 +101,21 @@
 
                 <!-- RESUMO -->
                 <div>
-                    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                        <h3 style="color: #0A7C2F; margin-bottom: 20px;">Resumo da Entrega</h3>
+                    <div class="order-summary">
+                        <h3>Resumo da Entrega</h3>
 
-                        <div style="border-bottom: 1px solid #DDD; padding-bottom: 15px; margin-bottom: 15px;">
-                            <p style="font-size: 14px; color: #666; margin-bottom: 8px;">
-                                <strong>Quantidade de EPIs:</strong><br>
-                                <span id="resumo-quantidade" style="font-size: 18px; color: #0A7C2F; font-weight: bold;">0</span>
-                            </p>
+                        <div class="summary-info">
+                            <div class="summary-label">Quantidade de EPIs</div>
+                            <div class="summary-value"><span id="resumo-quantidade">0</span> itens</div>
                         </div>
 
-                        <div style="border-bottom: 1px solid #DDD; padding-bottom: 15px; margin-bottom: 15px;">
-                            <p style="font-size: 14px; color: #666; margin-bottom: 8px;">
-                                <strong>Valor Total:</strong><br>
-                                <span id="resumo-total" style="font-size: 18px; color: #0A7C2F; font-weight: bold;">R$ 0,00</span>
-                            </p>
+                        <div class="summary-info">
+                            <div class="summary-label">Valor Total</div>
+                            <div class="summary-value" id="resumo-total">R$ 0,00</div>
                         </div>
 
-                        <div style="background: #D8F3DC; padding: 15px; border-radius: 5px; border-left: 4px solid #0A7C2F;">
-                            <p style="font-size: 13px; color: #0A7C2F;">
+                        <div class="info-box">
+                            <p>
                                 <strong>ℹ️ Informação:</strong><br>
                                 Esta é uma simulação educacional de entrega de EPIs. Os dados serão armazenados localmente.
                             </p>
@@ -122,7 +132,7 @@
     <div class="modal" id="confirmacao-modal">
         <div class="modal-content" style="max-width: 500px;">
             <span class="modal-close" onclick="fecharConfirmacao()">&times;</span>
-            <h2 class="modal-title" style="color: #0A7C2F; margin-bottom: 20px;">✅ Entrega Confirmada!</h2>
+            <h2 class="modal-title" style="color: var(--verde-principal); margin-bottom: 20px;">✅ Entrega Confirmada!</h2>
 
             <div id="confirmacao-conteudo"></div>
 
@@ -156,14 +166,14 @@
             lista.innerHTML = "";
 
             if (carrinho.length === 0) {
-                lista.innerHTML = '<p style="color: #999; text-align: center;">Nenhum EPI no carrinho</p>';
+                lista.innerHTML = '<p style="color: #999; text-align: center; padding: 10px 0;">Nenhum EPI no carrinho</p>';
             } else {
                 carrinho.forEach(item => {
                     const div = document.createElement("div");
-                    div.style.cssText = "background: white; padding: 10px; border-radius: 4px; margin-bottom: 8px; display: flex; justify-content: space-between;";
+                    div.style.cssText = "background: white; padding: 12px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; border-left: 4px solid var(--verde-principal);";
                     div.innerHTML = `
-                        <span>${item.nome}</span>
-                        <span style="font-weight: bold;">${item.quantidade}x</span>
+                        <span style="font-weight: 500; color: #333;">${item.nome}</span>
+                        <span style="font-weight: 700; color: var(--verde-principal);">${item.quantidade}x</span>
                     `;
                     lista.appendChild(div);
                 });
@@ -216,14 +226,14 @@
                 </div>
 
                 <div style="background: #D8F3DC; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
-                    <h4 style="color: #0A7C2F; margin-bottom: 10px;">EPIs Entregues:</h4>
-                    <ul style="margin-left: 20px; color: #0A7C2F;">
+                    <h4 style="color: var(--verde-principal); margin-bottom: 10px;">EPIs Entregues:</h4>
+                    <ul style="margin-left: 20px; color: var(--verde-principal);">
                         ${epis}
                     </ul>
                 </div>
 
                 <div style="text-align: right; padding: 15px; background: #F5F5F5; border-radius: 5px;">
-                    <p style="margin-bottom: 5px;">Total: <strong style="font-size: 18px; color: #0A7C2F;">${formatarPreco(entrega.total)}</strong></p>
+                    <p style="margin-bottom: 5px;">Total: <strong style="font-size: 18px; color: var(--verde-principal);">${formatarPreco(entrega.total)}</strong></p>
                     <p style="font-size: 12px; color: #999;">Registrado em: ${entrega.dataRegistro}</p>
                 </div>
             `;

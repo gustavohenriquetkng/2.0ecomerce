@@ -35,24 +35,30 @@
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
+    <!-- BANNER PADRÃO (page-hero) -->
+    <section class="page-hero page-hero--small" style="--hero-logo: url('../imagensecm/logo-prevtech.png')">
+        <div class="page-hero-content container">
+            <h2 class="page-hero-title">Seu Carrinho de Compras</h2>
+            <p class="page-hero-sub">Revise itens, quantidades e finalize sua compra com segurança.</p>
+        </div>
+    </section>
+
     <section class="main" style="min-height: 70vh;">
         <div class="container">
-            <h2 class="section-title">Seu Carrinho de Compras</h2>
-
-            <div style="display: grid; grid-template-columns: 1fr 300px; gap: 30px;">
+            <div style="display: grid; grid-template-columns: 1fr 320px; gap: 30px;">
 
                 <!-- ITENS DO CARRINHO -->
                 <div>
-                    <div id="carrinho-vazio" style="text-align: center; padding: 40px; background: #F5F5F5; border-radius: 8px;">
-                        <i class="fa-solid fa-shopping-cart" style="font-size: 48px; color: #0A7C2F; margin-bottom: 15px;"></i>
-                        <p style="font-size: 18px; color: #666;">Seu carrinho está vazio</p>
-                        <a href="../index.html#produtos" class="btn-primary" style="display: inline-block; margin-top: 15px;">
+                    <div id="carrinho-vazio" class="empty-state">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <p>Seu carrinho está vazio</p>
+                        <a href="../index.html#produtos" class="btn-primary" style="display: inline-block;">
                             Voltar ao Catálogo
                         </a>
                     </div>
 
                     <div id="carrinho-items" style="display: none;">
-                        <table class="products-table">
+                        <table class="products-table cart-items-table">
                             <thead>
                                 <tr>
                                     <th>Produto</th>
@@ -70,30 +76,28 @@
 
                 <!-- RESUMO DO CARRINHO -->
                 <div>
-                    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                        <h3 style="color: #0A7C2F; margin-bottom: 20px;">Resumo</h3>
+                    <div class="summary-card">
+                        <h3>Resumo</h3>
 
-                        <div style="border-bottom: 1px solid #DDD; padding-bottom: 15px; margin-bottom: 15px;">
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                                <span>Subtotal:</span>
-                                <span id="subtotal">R$ 0,00</span>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-                                <span>Frete:</span>
-                                <span>Grátis</span>
-                            </div>
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Frete:</span>
+                            <span>Grátis</span>
                         </div>
 
-                        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin-bottom: 20px;">
+                        <div class="summary-item total">
                             <span>Total:</span>
-                            <span id="total" style="color: #0A7C2F;">R$ 0,00</span>
+                            <span id="total">R$ 0,00</span>
                         </div>
 
-                        <button class="btn-submit" style="width: 100%; margin-bottom: 10px;" onclick="irParaCheckout()">
+                        <button class="btn-submit" style="width: 100%; margin-top: 24px; margin-bottom: 10px;" onclick="irParaCheckout()">
                             Ir para Checkout
                         </button>
 
-                        <a href="../index.html#produtos" class="btn-submit" style="display: block; text-align: center; background-color: #999;">
+                        <a href="../index.html#produtos" class="btn-submit" style="display: block; text-align: center; background-color: #999; margin-bottom: 0;">
                             Continuar Comprando
                         </a>
                     </div>
@@ -132,9 +136,8 @@
                         <td>${item.nome}</td>
                         <td>${formatarPreco(item.preco)}</td>
                         <td>
-                            <input type="number" value="${item.quantidade}" min="1" 
-                                   onchange="atualizarQuantidade(${item.id}, this.value); carregarCarrinhoPagina();"
-                                   style="width: 60px; padding: 5px;">
+                            <input type="number" value="${item.quantidade}" min="1" class="quick-quantity-input"
+                                   onchange="atualizarQuantidade(${item.id}, this.value); carregarCarrinhoPagina();">
                         </td>
                         <td>${formatarPreco(subtotal)}</td>
                         <td>

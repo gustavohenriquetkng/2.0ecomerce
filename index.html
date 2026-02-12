@@ -46,18 +46,24 @@
         </div>
     </header>
 
-    <!-- SEÇÃO HERO/INÍCIO -->
-    <section class="hero" id="inicio">
-        <h1>PREVTECH</h1>
-        <h1>Equipamentos de Proteção Individual</h1>
-        <p>Segurança, Qualidade e Conhecimento para Profissionais</p>
-        <div class="hero-buttons">
-            <button class="btn-primary" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">
-                Explorar EPIs
-            </button>
-            <button class="btn-secondary" onclick="document.getElementById('normas').scrollIntoView({behavior: 'smooth'})">
-                Conhecer as Normas
-            </button>
+    <!-- SEÇÃO HERO/INÍCIO (Redesign) -->
+    <section class="hero hero--brand" id="inicio" style="--hero-logo: url('./imagensecm/logo-prevtech.png')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <div class="hero-text">
+                <div class="brand-name">PREVTECH</div>
+                <h1 class="hero-title">Equipamentos de Proteção Individual</h1>
+                <p class="hero-sub">Segurança, qualidade e conhecimento para profissionais.</p>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary" data-scroll="#produtos">Explorar EPIs</button>
+                    <button class="btn-secondary" data-scroll="#normas">Conhecer as Normas</button>
+                </div>
+            </div>
+
+            <figure class="hero-visual" aria-hidden="true">
+                <!-- logo decorativa aplicada via CSS (variável --hero-logo) -->
+            </figure>
         </div>
     </section>
 
@@ -65,12 +71,13 @@
     <section class="main" id="produtos">
         <div class="container">
             <h2 class="section-title">Catálogo de EPIs</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 16px; color: #666;">Encontre EPIs por categoria e tipo de risco para equilibrar segurança no trabalho.</p>
 
             <!-- Filtro de Categorias -->
             <div class="category-filter" id="category-filter"></div>
 
             <!-- Grid de Produtos -->
-            <div class="products-grid" id="products-grid"></div>
+            <div class="products-grid" id="products-grid" style="margin-top: 40px;"></div>
         </div>
     </section>
 
@@ -132,100 +139,131 @@
         </div>
     </section>
 
-    <!--sobre nós-->
-    <section id="sobre">
-        <div class="text">
-            <h2>Sobre Nós</h2>
-            <p style="text-align: center; margin-bottom: 30px; font-size: 16px; color: #666;">
-                Sobre a PrevTech
-
-Fundada em novembro de 2025, a PrevTech é uma empresa especializada em Equipamentos de Proteção Individual (EPIs) e serviços de consultoria e treinamentos em segurança do trabalho. Nosso objetivo é garantir a proteção, a saúde e a conformidade legal dos trabalhadores, oferecendo produtos certificados, com CA válido, e capacitações realizadas por profissionais qualificados.
-
-Contamos com ampla variedade de EPIs, logística própria para entregas regionais e atendimento personalizado para empresas de pequeno, médio e grande porte. Atuamos de forma integrada, unindo tecnologia, conhecimento técnico e compromisso com a segurança.
-
-Nossa sede está localizada no Teófilo Otoni Shopping, Avenida Alfredo Sá, 2225, Jardim das Acácias, Teófilo Otoni – MG, com atendimento em toda a região do Vale do Mucuri e Vale do Jequitinhonha.
+    <!-- SOBRE NÓS (cards semelhantes às Normas Regulamentadoras) -->
+    <section class="normas" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre Nossa Empresa</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 16px; color: #666; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Conheça nossa missão, valores e a estrutura que sustenta nossa atuação.
             </p>
+
+            <div class="normas-grid" id="sobre-grid">
+                <div class="norma-card">
+                    <h3 class="norma-title">Nossa História</h3>
+                    <p class="norma-content">Fundada em novembro de 2025, a PrevTech é especializada em Equipamentos de Proteção Individual (EPIs) e em consultoria e treinamentos em segurança do trabalho.</p>
+                </div>
+
+                <div class="norma-card">
+                    <h3 class="norma-title">Missão</h3>
+                    <p class="norma-content">Garantir a proteção, a saúde e a conformidade legal dos trabalhadores, oferecendo produtos certificados e capacitações realizadas por profissionais qualificados.</p>
+                </div>
+
+                <div class="norma-card">
+                    <h3 class="norma-title">Serviços & Estrutura</h3>
+                    <p class="norma-content">Contamos com ampla variedade de EPIs, logística própria para entregas regionais e atendimento personalizado para empresas de todos os portes.</p>
+                </div>
+
+                <div class="norma-card">
+                    <h3 class="norma-title">Nossa Sede</h3>
+                    <p class="norma-content">Sede no Teófilo Otoni Shopping, Av. Alfredo Sá, 2225, Jardim das Acácias — Teófilo Otoni (MG). Atendemos o Vale do Mucuri e o Vale do Jequitinhonha.</p>
+                </div>
+            </div>
         </div>
     </section>
 
 
     <!-- ENDEREÇO DA PLATAFORMA -->
     <section id="andress" class="loja-fisica">
-    <div class="container">
-        <h2 class="section-title">📍 Nossa Loja Física</h2>
-        
-        <div class="carrossel">
+        <div class="container">
+            <h2 class="section-title">Nossa Loja Física</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 16px; color: #666; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Visite nossa unidade para atendimento personalizado e retirada de produtos.
+            </p>
 
-    <button class="btn prev">&#10094;</button>
+            <div class="loja-inner">
+                <!-- Área do carrossel / imagens -->
+                <div class="loja-media">
+                    <div class="carrossel show-controls" aria-hidden="false">
+                        <button type="button" class="btn prev" aria-label="Anterior">&#10094;</button>
+                        <div class="slides">
+                            <img src="./imagensecm/frenteloja.jpeg" class="slide" alt="Frente da loja">
+                            <img src="./imagensecm/interaçãofl.jpeg" class="slide" alt="Equipe e atendimento">
+                            <img src="./imagensecm/produção.jpeg" class="slide" alt="Produção">
+                            <img src="./imagensecm/carga e descarga.jpeg" class="slide" alt="Carga e descarga">
+                        </div>
+                        <button type="button" class="btn next" aria-label="Próximo">&#10095;</button>
+                    </div>
+                    <p class="loja-caption">Conheça nossa unidade — espaços, equipe e operações.</p>
+                </div>
 
-    <div class="slides">
-        <img src="./imagensecm/frenteloja.jpeg" class="slide active">
-        <img src="./imagensecm/interaçãofl.jpeg" class="slide">
-        <img src="./imagensecm/produção.jpeg" class="slide">
-        <img src="./imagensecm/carga e descarga.jpeg" class="slide">
-    </div>
+                <!-- Área de localização e informações -->
+                <aside class="location-card">
+                    <div class="location-header">
+                        <div class="location-icon">📌</div>
+                        <div>
+                            <h3 class="location-title">Unidade Centro</h3>
+                            <p class="location-sub">Teófilo Otoni Shopping — Av. Alfredo Sá, 2225</p>
+                        </div>
+                    </div>
 
-    <button class="btn next">&#10095;</button>
+                    <div class="location-body">
+                        <p class="loja-info"><strong>Telefone:</strong> (33) 99951-6082</p>
+                        <p class="loja-info"><strong>Horário:</strong> Seg–Sex: 08h–18h · Sáb: 08h–12h</p>
 
-</div>
+                        <a class="btn-mapa" href="https://maps.google.com/maps?q=Te%C3%B3filo+Otoni+Shopping+Av.+Alfredo+S%C3%A1+2225&t=k&z=18&output=embed" target="_blank" rel="noopener">Abrir no Google Maps (Satélite)</a>
+                    </div>
 
-
-        <div class="lojas-grid">
-
-            <!-- LOJA 1 -->
-            <div class="loja-card">
-                <h3>Unidade Centro</h3>
-
-                <p class="loja-info">
-                    📌 Av. Alfredo Sá, 2225,<br>
-                    Jardim das Acácias/ MG
-                </p>
-
-                <p class="loja-info">
-                    📞 (33) 99951-6082
-                </p>
-
-                <p class="loja-info">
-                    🕒 Segunda a Sexta: 08h às 18h <br>
-                    🕒 Sábado: 08h às 12h
-                </p>
-
-                <a href="https://maps.app.goo.gl/hhcY3wXQsBTN1mFt8" target="_blank" class="btn-mapa">
-                    Ver no Google Maps
-                </a>
+                    <div class="map-container">
+                        <iframe
+                            src="https://maps.google.com/maps?q=Te%C3%B3filo+Otoni+Shopping+Av.+Alfredo+S%C3%A1+2225&t=k&z=18&output=embed"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            aria-label="Mapa da loja"
+                        ></iframe>
+                    </div>
+                </aside>
             </div>
 
-            <!-- DUPLICAR CARD PARA NOVAS LOJAS -->
-
         </div>
-    </div>  
-</section>
+    </section>
+
+<!-- Carrossel: script movido para scripts.js -->
 
     <!-- SEÇÃO CONTATO -->
     <section class="contato" id="contato">
         <div class="container">
-            <h2>Contato Educacional</h2>
+            <h2 class="section-title">Entre em Contato</h2>
             <p style="text-align: center; margin-bottom: 30px; font-size: 16px; color: #666;">
-                Dúvidas sobre EPIs ou a plataforma? Entre em contato conosco!
+                Dúvidas sobre EPIs? Nossa equipe está pronta para ajudar.
             </p>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form class="admin-form" onsubmit="enviarFormularioContato(event)">
+                    <h3 class="accent-heading" style="text-align: center;">Envie sua Mensagem</h3>
 
-            <form class="form-contato" onsubmit="enviarFormularioContato(event)">
-                <input type="text" placeholder="Seu Nome" required>
-                <input type="email" placeholder="Seu Email" required>
-                <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
-                <button type="submit">Enviar Mensagem</button>
-            </form>
+                    <div class="form-group">
+                        <label>Nome Completo:</label>
+                        <input type="text" placeholder="Seu nome" required>
+                    </div>
 
-            <div style="margin-top: 40px; text-align: center;">
-                <p style="font-size: 16px; margin-bottom: 15px;">
-                    <strong>Redes Sociais do Curso:</strong>
-                </p>
-                <div style="display: flex; gap: 15px; justify-content: center;">
-                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="#" style="color: #FFD700; font-size: 24px;"><i class="fa-brands fa-youtube"></i></a>
-                </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" placeholder="seu.email@exemplo.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assunto:</label>
+                        <input type="text" placeholder="Assunto da mensagem" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem:</label>
+                        <textarea placeholder="Descreva sua dúvida ou sugestão..." rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit" style="width: 100%;">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
             </div>
         </div>
     </section>

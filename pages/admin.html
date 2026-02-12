@@ -53,14 +53,14 @@
 
             <!-- GERENCIAR EPIs -->
             <div class="admin-section active" id="produtos">
-                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar EPIs</h2>
+                <h2 class="section-title">Gerenciar EPIs</h2>
 
                 <button class="btn-submit" onclick="abrirFormularioEpi()" style="margin-bottom: 20px;">
                     <i class="fa-solid fa-plus"></i> Adicionar Novo EPI
                 </button>
 
                 <div id="form-epi" class="admin-form" style="display: none; margin-bottom: 30px;">
-                    <h3 id="form-title" style="color: #0A7C2F; margin-bottom: 20px;">Formulário de EPI</h3>
+                    <h3 id="form-title" class="accent-heading">Formulário de EPI</h3>
                     <form id="form-epi-content" onsubmit="salvarEpi(event)">
                         <input type="hidden" id="epi-id-hidden">
                         <div class="form-group">
@@ -124,10 +124,10 @@
 
             <!-- CATEGORIAS -->
             <div class="admin-section" id="categorias">
-                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar Categorias</h2>
+                <h2 class="section-title">Gerenciar Categorias</h2>
 
                 <div class="admin-form" style="margin-bottom: 30px;">
-                    <h3 style="color: #0A7C2F; margin-bottom: 20px;">Adicionar Categoria</h3>
+                    <h3 class="accent-heading">Adicionar Categoria</h3>
                     <form onsubmit="adicionarCategoria(event)">
                         <div class="form-group">
                             <label>Nome da Categoria:</label>
@@ -137,21 +137,21 @@
                     </form>
                 </div>
 
-                <h3 style="color: #0A7C2F; margin-bottom: 15px;">Categorias Existentes:</h3>
+                <h3 class="accent-color" style="margin-bottom: 15px;">Categorias Existentes:</h3>
                 <div id="categorias-list" style="display: grid; gap: 10px;">
                 </div>
             </div>
 
             <!-- NORMAS -->
             <div class="admin-section" id="normas">
-                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Gerenciar Normas Regulamentadoras</h2>
+                <h2 class="section-title">Gerenciar Normas Regulamentadoras</h2>
 
                 <button class="btn-submit" onclick="abrirFormularioNorma()" style="margin-bottom: 20px;">
                     <i class="fa-solid fa-plus"></i> Adicionar Nova Norma
                 </button>
 
                 <div id="form-norma" class="admin-form" style="display: none; margin-bottom: 30px;">
-                    <h3 id="form-norma-title" style="color: #0A7C2F; margin-bottom: 20px;">Formulário de Norma</h3>
+                    <h3 id="form-norma-title" class="accent-heading">Formulário de Norma</h3>
                     <form id="form-norma-content" onsubmit="salvarNorma(event)">
                         <input type="hidden" id="norma-id-hidden">
                         <div class="form-group">
@@ -181,17 +181,17 @@
                     </form>
                 </div>
 
-                <h3 style="color: #0A7C2F; margin-bottom: 15px;">Normas Existentes:</h3>
+                <h3 class="accent-color" style="margin-bottom: 15px;">Normas Existentes:</h3>
                 <div id="normas-list" style="display: grid; gap: 15px;">
                 </div>
             </div>
 
             <!-- RELATÓRIOS -->
             <div class="admin-section" id="relatorios">
-                <h2 style="color: #0A7C2F; margin-bottom: 30px;">Relatórios</h2>
+                <h2 class="section-title">Relatórios</h2>
 
                 <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-                    <h3 style="color: #0A7C2F; margin-bottom: 15px;">Relatório de Estoque</h3>
+                    <h3 class="accent-heading">Relatório de Estoque</h3>
                     <table class="products-table">
                         <thead>
                             <tr>
@@ -207,7 +207,7 @@
                 </div>
 
                 <div style="background: white; padding: 20px; border-radius: 8px;">
-                    <h3 style="color: #0A7C2F; margin-bottom: 15px;">Resumo por Categoria</h3>
+                    <h3 class="accent-heading">Resumo por Categoria</h3>
                     <div id="relatorio-categorias"></div>
                 </div>
             </div>
@@ -221,14 +221,27 @@
     <script src="../scripts.js"></script>
     
     <script>
-        // SISTEMA DE LOGIN
+        // =======================================
+        // SISTEMA DE LOGIN COM MÚLTIPLOS USUÁRIOS
+        // =======================================
+        // Adicione mais usuários aqui conforme necessário
+        // Formato: "nomeUsuario": "senha"
+        const usuariosAdministradores = {
+            "Eduardo": "27022026",
+            "Gustavo": "1411",
+            "Maria": "0707",
+            
+        };
+
         function fazerLogin(event) {
             event.preventDefault();
             const user = document.getElementById("login-user").value;
             const pass = document.getElementById("login-pass").value;
 
-            if (user === "Eduardo" && pass === "27022026") {
+            // Verifica se o usuário existe e a senha está correta
+            if (usuariosAdministradores[user] && usuariosAdministradores[user] === pass) {
                 localStorage.setItem("admin-login", "true");
+                localStorage.setItem("admin-usuario", user); // Salva qual usuário fez login
                 document.getElementById("login-modal").style.display = "none";
                 document.getElementById("admin-panel").style.display = "grid";
                 carregarTudo();
@@ -243,6 +256,12 @@
                 window.location.href = "../index.html";
             }
         }
+
+        
+
+
+
+
 
         function carregarTudo() {
             // Não carregar do localStorage aqui - usar o que está na memória do JavaScript
@@ -486,9 +505,9 @@
             const list = document.getElementById("normas-list");
             if (!list) return;
             list.innerHTML = normas.map((norma, index) => `
-                <div style="background: white; padding: 15px; border-radius: 5px; border-left: 5px solid #0A7C2F; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                <div style="background: white; padding: 15px; border-radius: 5px; border-left: 5px solid var(--verde-principal); display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
                     <div style="flex: 1;">
-                        <h4 style="color: #0A7C2F; margin-bottom: 8px; margin-top: 0;">${norma.codigo} - ${norma.titulo}</h4>
+                        <h4 style="color: var(--verde-principal); margin-bottom: 8px; margin-top: 0;">${norma.codigo} - ${norma.titulo}</h4>
                         <p style="font-size: 14px; color: #666; margin: 5px 0;">${norma.conceito}</p>
                         ${norma.aplicacao ? `<p style="font-size: 13px; color: #888; margin: 5px 0;"><strong>Aplicação:</strong> ${norma.aplicacao}</p>` : ''}
                         ${norma.relacao ? `<p style="font-size: 13px; color: #888; margin: 5px 0;"><strong>Relação:</strong> ${norma.relacao}</p>` : ''}
